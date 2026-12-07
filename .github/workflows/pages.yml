@@ -1,5 +1,4 @@
 name: Publier PEteach Tournois sur GitHub Pages
-# Déploiement relancé sur un nouveau run pour repartir avec un artefact propre.
 
 on:
   push:
@@ -13,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-deploy-v2
   cancel-in-progress: false
 
 jobs:
@@ -38,5 +37,3 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-# Relance après correction du sélecteur de groupe des équipes.
-# Déclenchement de publication après ajout des outils de gestion des groupes en test.

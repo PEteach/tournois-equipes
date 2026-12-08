@@ -189,6 +189,7 @@ async function openTournamentPoolEditor(){
   if(b?.dataset.removePool){if(poolEditorDraft.pools.length<=2)return;const i=poolEditorDraft.pools.findIndex(p=>p.id===b.dataset.removePool),removed=poolEditorDraft.pools[i];if(i<0)return;const target=poolEditorDraft.pools[i===0?1:0];target.entityIds.push(...removed.entityIds);poolEditorDraft.pools.splice(i,1);renderPoolEditorDialog();return}
   if(e.target.id==='saveTournamentPools')return saveTournamentPoolEditor();
  };
+ d.oninput=e=>{if(e.target.matches('[data-pool-name]')){const p=poolEditorDraft.pools.find(x=>x.id===e.target.dataset.poolName);if(p)p.name=e.target.value.trim()||'Groupe'}};
  d.onchange=e=>{
   if(e.target.matches('[data-entity-pool]')){const id=e.target.dataset.entityPool,target=e.target.value;poolEditorDraft.pools.forEach(p=>p.entityIds=p.entityIds.filter(x=>x!==id));poolEditorDraft.pools.find(p=>p.id===target)?.entityIds.push(id);renderPoolEditorDialog()}
  };

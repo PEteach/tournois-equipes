@@ -7,13 +7,8 @@ on:
 
 permissions:
   contents: read
-  actions: read
   pages: write
   id-token: write
-
-concurrency:
-  group: pages-deploy-v2
-  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -31,9 +26,6 @@ jobs:
         with:
           name: github-pages
           path: .
-      - name: Attendre la disponibilité de l’artefact Pages
-        run: sleep 10
       - name: Déployer
         id: deployment
         uses: actions/deploy-pages@v4
-

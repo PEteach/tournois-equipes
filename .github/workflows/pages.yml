@@ -24,8 +24,10 @@ jobs:
       - name: Préparer les fichiers
         uses: actions/upload-pages-artifact@v4
         with:
-          name: github-pages
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: .
       - name: Déployer
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}

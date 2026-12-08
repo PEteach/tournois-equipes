@@ -27,3 +27,7 @@ Si les données originales sont sur un autre appareil, exporter d'abord une sauv
 - Internet est requis. Aucun mode hors ligne n'est inclus dans ce pilote.
 - La taille maximale d'une sauvegarde partagée est de 900 Ko.
 - Le mode partagé est expérimental : valider les résultats sur deux appareils avant une utilisation avec une classe entière.
+
+## Modification des groupes dans un tournoi groupe + K.-O.
+
+Dans la version de test, l'onglet **Voir les groupes** permet d'ouvrir **Modifier les groupes** pour renommer les groupes, déplacer les participants ou équipes, ajouter un groupe ou en supprimer. La modification est permise uniquement avant l'enregistrement de résultats et avant le début de la phase K.-O.; chaque groupe doit conserver au moins deux participants ou équipes.

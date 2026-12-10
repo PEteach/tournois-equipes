@@ -64,11 +64,11 @@ function poolStandingsSecondary(pool,ms,entities){
  const rows=(pool.entityIds||[]).map(id=>{const x=entities.find(e=>e.id===id);return{id,name:x?.name||(x?(x.first+' '+x.last):'Participant'),m:0,w:0,n:0,l:0,pts:0,for:0,against:0,opponents:{}}});
  const map=new Map(rows.map(x=>[x.id,x]));
  for(const m of ms.filter(x=>x.phase==='groups'&&x.poolId===pool.id&&x.status==='done'&&Number.isFinite(x.scoreA)&&Number.isFinite(x.scoreB))){
-  const a=map.get(m.a),b=map.get(m.b);if(!a||!b)continue;
-  a.m++;b.m++;a.for+=m.scoreA;a.against+=m.scoreB;b.for+=m.scoreB;b.against+=m.scoreA;
-  if(m.scoreA>m.scoreB){a.w++;a.pts+=3;b.l++;a.opponents[b.id]=3;b.opponents[a.id]=0}
-  else if(m.scoreB>m.scoreA){b.w++;b.pts+=3;a.l++;a.opponents[b.id]=0;b.opponents[a.id]=3}
-  else{a.n++;b.n++;a.pts++;b.pts++;a.opponents[b.id]=1;b.opponents[a.id]=1}
+  const a=map.get(m.a),b=map.get(m.b);if(!a&&!b)continue;
+  if(a){a.m++;a.for+=m.scoreA;a.against+=m.scoreB}if(b){b.m++;b.for+=m.scoreB;b.against+=m.scoreA}
+  if(m.scoreA>m.scoreB){if(a){a.w++;a.pts+=3;if(b)a.opponents[b.id]=3}if(b){b.l++;if(a)b.opponents[a.id]=0}}
+  else if(m.scoreB>m.scoreA){if(b){b.w++;b.pts+=3;if(a)b.opponents[a.id]=3}if(a){a.l++;if(b)a.opponents[b.id]=0}}
+  else{if(a){a.n++;a.pts++;if(b)a.opponents[b.id]=1}if(b){b.n++;b.pts++;if(a)b.opponents[a.id]=1}}
  }
  return rows.sort((a,b)=>b.pts-a.pts||(b.opponents[a.id]??0)-(a.opponents[b.id]??0)||((b.for-b.against)-(a.for-a.against))||b.for-a.for||a.name.localeCompare(b.name,'fr'));
 }
@@ -98,7 +98,7 @@ function renderTournamentRankingSecondary(){
  }else{
   let entities=teamMode?teams:(t.group?(()=>{const g=(stores().groups||[]).find(x=>x.id===t.group);const ids=[...(g?.ids||[]),...ss.filter(x=>x.role==='prof').map(x=>x.id)];return [...new Set(ids)].map(id=>ss.find(x=>x.id===id)).filter(Boolean)})():ss);
   const rows=entities.map(x=>({id:x.id,name:teamMode?(x.name||'Équipe'):(x.first+' '+x.last),m:0,w:0,n:0,l:0,pts:0,for:0,against:0})),map=new Map(rows.map(x=>[x.id,x]));
-  for(const m of ms){if(m.status!=='done'||!Number.isFinite(m.scoreA)||!Number.isFinite(m.scoreB))continue;const a=map.get(m.a),b=map.get(m.b);if(!a||!b)continue;a.m++;b.m++;a.for+=m.scoreA;a.against+=m.scoreB;b.for+=m.scoreB;b.against+=m.scoreA;if(m.scoreA>m.scoreB){a.w++;a.pts+=3;b.l++}else if(m.scoreB>m.scoreA){b.w++;b.pts+=3;a.l++}else{a.n++;b.n++;a.pts++;b.pts++}}
+  for(const m of ms){if(m.status!=='done'||!Number.isFinite(m.scoreA)||!Number.isFinite(m.scoreB))continue;const a=map.get(m.a),b=map.get(m.b);if(!a&&!b)continue;if(a){a.m++;a.for+=m.scoreA;a.against+=m.scoreB}if(b){b.m++;b.for+=m.scoreB;b.against+=m.scoreA}if(m.scoreA>m.scoreB){if(a){a.w++;a.pts+=3}if(b)b.l++}else if(m.scoreB>m.scoreA){if(b){b.w++;b.pts+=3}if(a)a.l++}else{if(a){a.n++;a.pts++}if(b){b.n++;b.pts++}}}
   rows.sort((a,b)=>b.pts-a.pts||(b.for-b.against)-(a.for-a.against)||b.for-a.for||a.name.localeCompare(b.name,'fr'));
   html=rows.map(rowHtml).join('');
  }
